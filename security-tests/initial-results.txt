@@ -1,0 +1,37 @@
+IT-2031 SECURITY TEST RESULTS
+
+1. SQL Injection
+Endpoint: POST /api/v1/login
+Payload: admin' OR 1=1 --
+Observed: HTTP 401 Unauthorized
+Result: Authentication bypass was not observed.
+
+2. Unauthorized API Write
+Endpoint: POST /api/v1/movies
+Condition: No Bearer token
+Observed: HTTP 401 Unauthorized
+Result: Movie creation was blocked.
+
+3. Path Traversal
+Endpoint: /../../.env
+Observed: HTTP 404 Not Found
+Result: Environment file was not returned.
+
+4. Login Rate Limiting
+Endpoint: POST /api/v1/login
+Observed: Four HTTP 401 responses followed by HTTP 429.
+Note: One earlier failed login attempt was already counted.
+Result: Rate limiting activated.
+
+5. Security Headers
+Observed:
+Content-Security-Policy: Present
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+
+6. Dependency Audit
+Before: 0 vulnerabilities
+After installing Helmet and express-rate-limit: 0 vulnerabilities
+
+7. XSS
+Status: Pending authenticated payload and HTML rendering test.
