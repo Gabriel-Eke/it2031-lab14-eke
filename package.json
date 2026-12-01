@@ -1,0 +1,33 @@
+{
+  "name": "it2031-lab14-eke",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "IT 2031 Lab 14 - Movie Application Configuration and Deployment",
+  "main": "app.js",
+  "scripts": {
+    "start": "NODE_ENV=production node app.js",
+    "dev": "NODE_ENV=development nodemon app.js",
+    "seed": "node db/seed.js",
+    "test": "NODE_ENV=test node --test"
+  },
+  "keywords": [],
+  "author": "Gabriel Eke",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "dotenv": "^18.0.9",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pug": "^3.0.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  }
+}

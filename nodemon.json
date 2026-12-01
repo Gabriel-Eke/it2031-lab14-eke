@@ -1,0 +1,27 @@
+{
+  "watch": [
+    "app.js",
+    "config",
+    "controllers",
+    "middleware",
+    "models",
+    "routes",
+    "views",
+    "public",
+    "db/database.js"
+  ],
+  "ext": "js,mjs,cjs,json,pug,css",
+  "ignore": [
+    "node_modules/**",
+    ".git/**",
+    "db/*.db*",
+    "db/seed.js",
+    "tests/**",
+    "security-tests/**",
+    "coverage/**",
+    "*.log"
+  ],
+  "legacyWatch": true,
+  "delay": 2000,
+  "verbose": true
+}
