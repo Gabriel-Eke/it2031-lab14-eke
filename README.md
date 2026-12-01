@@ -64,7 +64,7 @@ syntax. Windows users should use Git Bash or WSL.
 Clone the private GitHub repository:
 
 ```bash
-git clone https://github.com/<github-username>/it2031-lab14-eke.git
+git clone https://github.com/Gabriel-Eke/it2031-lab14-eke.git
 ```
 
 Navigate into the project directory:
