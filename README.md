@@ -501,6 +501,43 @@ The project uses legacy polling-based file watching
 through nodemon.json to reduce restart instability
 observed on macOS.
 
+### Developer Clean-Install Deployment Test
+
+**Tester:** Gabriel Eke  
+**Date:** December 2, 2026  
+**Operating System:** macOS  
+**Repository:** https://github.com/Gabriel-Eke/it2031-lab14-eke  
+**Deployment Port:** 3002
+
+The application was cloned from GitHub into a separate deployment test directory to verify that the project could be installed, configured, and executed independently of the original development directory.
+
+| Verification                         | Result                     |
+| ------------------------------------ | -------------------------- |
+| GitHub repository cloning            | Passed                     |
+| Dependency installation using npm ci | Passed                     |
+| Environment configuration            | Passed                     |
+| Independent secret generation        | Passed                     |
+| Database seeding                     | Passed — 8 movies          |
+| Automated tests                      | Passed — 8 of 8            |
+| Development server startup           | Passed                     |
+| Production server startup            | Passed                     |
+| Web application endpoint             | HTTP 200                   |
+| REST API endpoint                    | HTTP 200                   |
+| Socket.IO polling endpoint           | HTTP 200                   |
+| Dependency security audit            | 0 reported vulnerabilities |
+
+**Issues encountered and resolutions:**
+
+- The cloned repository was initially located inside the original project directory, causing duplicate automated test discovery. Moving it into a separate directory resolved the issue.
+- An initial port mismatch was resolved by configuring the deployment environment to use port 3002.
+- Express displayed a MemoryStore warning in production mode. This remains a documented limitation of the classroom application.
+
+**Overall result:** Successful.
+
+The application was successfully installed from GitHub, configured with separate environment credentials, seeded, tested, and started in both development and production modes.
+
+This developer verification does not replace the required independent classmate deployment test.
+
 ## 18. Deployment Test
 
 ### Developer Verification
